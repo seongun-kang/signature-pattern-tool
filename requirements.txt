@@ -1,0 +1,22 @@
+﻿# 데이터 처리 및 분석
+pandas>=2.2.0
+numpy>=1.26
+scipy>=1.11
+vectorbt>=0.24
+
+# 웹 인터페이스
+streamlit>=1.37
+plotly>=5.22
+
+# 데이터베이스 (TimescaleDB/PostgreSQL + SQLite)
+sqlalchemy>=2.0
+psycopg2-binary>=2.9
+alembic>=1.13  # 데이터베이스 마이그레이션 (선택사항)
+
+# 설정 및 유틸리티
+python-dotenv>=1.0
+tomli>=2.0.1;python_version<"3.11"  # TOML 파싱 (Python 3.11+ 내장)
+
+# API 클라이언트
+requests>=2.31
+tenacity>=8.2
