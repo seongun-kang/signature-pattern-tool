@@ -76,14 +76,13 @@ Write-Host "✅ TimescaleDB 설정 완료!" -ForegroundColor Green
 Write-Host "========================================" -ForegroundColor Cyan
 
 Write-Host "`n다음 단계:" -ForegroundColor Yellow
-Write-Host "1. configs/settings.toml 파일 확인" -ForegroundColor White
-Write-Host "2. python scripts/init_database.py --test (연결 테스트)" -ForegroundColor White
-Write-Host "3. python scripts/init_database.py (테이블 생성)" -ForegroundColor White
+Write-Host '1. configs/settings.toml 파일 확인' -ForegroundColor White
+Write-Host '2. python scripts/init_database.py --test (연결 테스트)' -ForegroundColor White
+Write-Host '3. python scripts/init_database.py (테이블 생성)' -ForegroundColor White
 
 Write-Host "`n유용한 명령어:" -ForegroundColor Yellow
-Write-Host "  - 컨테이너 상태 확인: docker ps" -ForegroundColor White
-Write-Host "  - 컨테이너 중지: docker stop timescaledb" -ForegroundColor White
-Write-Host "  - 컨테이너 시작: docker start timescaledb" -ForegroundColor White
-Write-Host "  - 로그 확인: docker logs timescaledb" -ForegroundColor White
-Write-Host "  - DB 접속: docker exec -it timescaledb psql -U postgres -d signature_patterns" -ForegroundColor White
-
+Write-Host '  - 컨테이너 상태 확인: docker ps' -ForegroundColor White
+Write-Host '  - 컨테이너 중지: docker stop timescaledb' -ForegroundColor White
+Write-Host '  - 컨테이너 시작: docker start timescaledb' -ForegroundColor White
+Write-Host '  - 로그 확인: docker logs timescaledb' -ForegroundColor White
+Write-Host '  - DB 접속: docker exec -it timescaledb psql -U postgres -d signature_patterns' -ForegroundColor White

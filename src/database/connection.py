@@ -51,14 +51,22 @@ def get_engine() -> Engine:
         else:
             raise ValueError(f"지원하지 않는 데이터베이스 백엔드: {backend}")
         
-        # 엔진 생성
-        _engine = create_engine(
-            connection_string,
-            pool_pre_ping=True,  # 연결 유효성 검사
-            pool_size=5,
-            max_overflow=10,
-            echo=False,  # True로 설정하면 SQL 로그 출력
-        )
+        # 엔진 생성 옵션
+        engine_options = {
+            "pool_pre_ping": True,  # 연결 유효성 검사
+            "pool_size": 5,
+            "max_overflow": 10,
+            "echo": False,  # True로 설정하면 SQL 로그 출력
+        }
+        
+        # PostgreSQL 전용 옵션 (Windows 인코딩 문제 해결)
+        if backend == "timescaledb":
+            engine_options["connect_args"] = {
+                "client_encoding": "utf8",
+                "options": "-c client_encoding=utf8"
+            }
+        
+        _engine = create_engine(connection_string, **engine_options)
         logger.info("데이터베이스 엔진 생성 완료")
     
     return _engine
@@ -187,10 +195,14 @@ def test_connection() -> bool:
         engine = get_engine()
         with engine.connect() as conn:
             result = conn.execute(text("SELECT 1"))
-            result.scalar()
+            value = result.scalar()
+            conn.commit()
+            assert value == 1, "Unexpected result from database"
         logger.info("✓ 데이터베이스 연결 테스트 성공")
         return True
     except Exception as e:
         logger.error(f"✗ 데이터베이스 연결 테스트 실패: {e}")
+        import traceback
+        logger.error(traceback.format_exc())
         return False
 

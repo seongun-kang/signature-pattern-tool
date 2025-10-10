@@ -3,6 +3,7 @@ pandas>=2.2.0
 numpy>=1.26
 scipy>=1.11
 vectorbt>=0.24
+pandas-ta>=0.3.14b
 
 # 웹 인터페이스
 streamlit>=1.37

@@ -2,7 +2,11 @@
 
 import argparse
 import logging
+import sys
 from pathlib import Path
+
+# 프로젝트 루트를 Python path에 추가
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.analysis.pattern_engine import PatternEngine
 from src.config import SettingsError, load_settings

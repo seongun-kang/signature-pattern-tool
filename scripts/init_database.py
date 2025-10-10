@@ -13,7 +13,13 @@ TimescaleDB 테이블 생성 및 hypertable 설정을 수행합니다.
 import argparse
 import logging
 import sys
+import os
 from pathlib import Path
+
+# Windows 한글 경로 인코딩 문제 해결
+if sys.platform == 'win32':
+    os.environ['PGCLIENTENCODING'] = 'UTF8'
+    os.environ['LANG'] = 'en_US.UTF-8'
 
 # 프로젝트 루트를 Python path에 추가
 sys.path.insert(0, str(Path(__file__).parent.parent))
